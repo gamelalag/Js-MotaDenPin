@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<script>
+    class Cucpin{
+        constructor() {
+            this.energy = 100;
+
+        }
+        getEnergy() {
+            return this.energy;
+        }
+        suDungPin(){
+            if(this.energy > 0){
+                this.energy-=10;
+            }
+        }
+    }
+    class Flashlight{
+        constructor(){
+            this.status = false;
+            this.energy = null;
+        }
+        setBattery(battery){
+            this.battery = battery;
+        }
+        turnOn(){
+            if(this.battery && this.battery.getEnergy()> 0){
+                this.status = true;
+                this.battery.suDungPin();
+                console.log("den dang sang");
+            }
+            else{
+                this.status = false;
+                console.log("kiem tra lai den");
+            }
+        }
+        turnOff(){
+            this.status = false;
+            console.log("den tat");
+        }
+    }
+    var cucpin1 = new Cucpin(50);
+    var denpin1 = new Flashlight(2);
+    denpin1.setBattery(cucpin1);
+    console.log("Nang nuong pin hien tai,",cucpin1.getEnergy()+"%");
+    denpin1.turnOn();
+    console.log("nang luong sau khi bat, ",cucpin1.getEnergy()+"%");
+
+
+
+
+
+
+
+</script>
+</body>
+</html>
